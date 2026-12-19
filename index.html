@@ -1189,6 +1189,12 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 .outlook-grid{grid-template-columns:minmax(0,1fr)}
 
 </style>
+
+<style>
+.dc-permission-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.dc-permission-actions button{min-height:42px}
+.dc-permission-status{font-size:13px!important;line-height:1.45;margin:8px 0!important;color:var(--muted,#64748b)}
+</style>
 </head>
 
 <body>
@@ -1702,7 +1708,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
   <section id="page-profile" class="app-page">
     <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Profile & preferences</h2><p>Manage your local profile, privacy and app appearance.</p></div></div>
     <article class="profile-page-card"><div class="profile-avatar">👤</div><div class="profile-page-main"><h3 id="profilePageName">DengueCast User</h3><p id="profilePageEmail">Anonymous session</p><span class="profile-chip">Personal settings</span></div><button class="secondary-action" onclick="dcOpenProfile()">Edit profile</button></article>
-    <div class="profile-settings-grid"><article class="analytics-panel"><h3>Appearance</h3><p>Choose the interface theme for this device.</p><div class="theme-choice"><button onclick="dcSetTheme('light')">☀ Light</button><button onclick="dcSetTheme('dark')">☾ Dark</button><button onclick="dcSetTheme('system')">◐ System</button></div></article><article class="analytics-panel"><h3>Privacy & location</h3><p>Your location sharing is optional. Review the current setting in profile controls.</p><button class="secondary-action" onclick="dcOpenProfile()">Privacy settings</button></article><article class="analytics-panel"><h3>Data & app</h3><p>Case reports entered on this device are stored locally.</p><button class="secondary-action" onclick="dcNav('cases')">View my case reports</button></article></div>
+    <div class="profile-settings-grid"><article class="analytics-panel"><h3>Appearance</h3><p>Choose the interface theme for this device.</p><div class="theme-choice"><button onclick="dcSetTheme('light')">☀ Light</button><button onclick="dcSetTheme('dark')">☾ Dark</button><button onclick="dcSetTheme('system')">◐ System</button></div></article><article class="analytics-panel"><h3>Privacy & permissions</h3><p>Location is used to show nearby dengue risk information. Notifications can be used for important outbreak and safety alerts. You stay in control of both permissions.</p><div class="dc-permission-actions"><button class="secondary-action" type="button" onclick="dcRequestLocationPermission()">Enable location</button><button class="secondary-action" type="button" onclick="dcRequestNotificationPermission()">Enable notifications</button></div><p id="dcLocationPermissionStatus" class="dc-permission-status" aria-live="polite">Location permission has not been requested.</p><p id="dcNotificationPermissionStatus" class="dc-permission-status" aria-live="polite">Notification permission has not been requested.</p><button class="secondary-action" type="button" onclick="dcOpenProfile()">Other privacy settings</button></article><article class="analytics-panel"><h3>Data & app</h3><p>Case reports entered on this device are stored locally.</p><button class="secondary-action" onclick="dcNav('cases')">View my case reports</button></article></div>
   </section>
 
 </main>
@@ -6342,5 +6348,106 @@ if ("serviceWorker" in navigator) {
   setTimeout(()=>splash.classList.add('dc-splash-hide'),12000);
 })();
 </script>
+
+<script>
+/* DengueCast Android/browser permissions.
+   Native Android uses Capacitor plugins; browsers use their standard permission APIs. */
+let dcGeoPluginPromise = null;
+let dcLocalNotificationsPromise = null;
+
+async function dcGetNativeGeoPlugin() {
+  if (!window.Capacitor || !window.Capacitor.isNativePlatform?.()) return null;
+  if (!dcGeoPluginPromise) {
+    dcGeoPluginPromise = import('https://esm.sh/@capacitor/geolocation@7?bundle')
+      .then(mod => mod.Geolocation)
+      .catch(error => { console.warn('Native geolocation plugin unavailable:', error); return null; });
+  }
+  return dcGeoPluginPromise;
+}
+
+async function dcGetNativeNotificationsPlugin() {
+  if (!window.Capacitor || !window.Capacitor.isNativePlatform?.()) return null;
+  if (!dcLocalNotificationsPromise) {
+    dcLocalNotificationsPromise = import('https://esm.sh/@capacitor/local-notifications@7?bundle')
+      .then(mod => mod.LocalNotifications)
+      .catch(error => { console.warn('Native notifications plugin unavailable:', error); return null; });
+  }
+  return dcLocalNotificationsPromise;
+}
+
+function dcSetPermissionStatus(id, message) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = message;
+}
+
+async function dcRequestLocationPermission() {
+  const statusId = 'dcLocationPermissionStatus';
+  dcSetPermissionStatus(statusId, 'Requesting location permission…');
+  try {
+    const nativeGeo = await dcGetNativeGeoPlugin();
+    let position;
+    if (nativeGeo) {
+      let permission = await nativeGeo.checkPermissions();
+      if (permission.location !== 'granted' && permission.coarseLocation !== 'granted') {
+        permission = await nativeGeo.requestPermissions();
+      }
+      if (permission.location !== 'granted' && permission.coarseLocation !== 'granted') {
+        dcSetPermissionStatus(statusId, 'Location permission was not granted. You can enable it in Android Settings.');
+        return;
+      }
+      position = await nativeGeo.getCurrentPosition({ enableHighAccuracy: true, timeout: 15000 });
+    } else {
+      if (!navigator.geolocation) throw new Error('This device/browser does not support location access.');
+      position = await new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }));
+    }
+    const lat = Number(position.coords.latitude);
+    const lng = Number(position.coords.longitude);
+    window.dcCurrentLocation = { latitude: lat, longitude: lng, accuracy: position.coords.accuracy || null };
+    dcSetPermissionStatus(statusId, `Location enabled · ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
+    try {
+      if (typeof map !== 'undefined' && map && typeof map.setView === 'function') {
+        map.setView([lat, lng], 10);
+        if (window.L) {
+          if (window.dcCurrentLocationMarker) map.removeLayer(window.dcCurrentLocationMarker);
+          window.dcCurrentLocationMarker = L.marker([lat, lng]).addTo(map).bindPopup('Your current location').openPopup();
+        }
+        if (typeof dcNav === 'function') dcNav('map');
+      }
+    } catch (mapError) { console.warn('Could not centre map on current location:', mapError); }
+  } catch (error) {
+    console.error('Location permission error:', error);
+    const message = error && error.code === 1 ? 'Location permission denied. Enable it in your device settings.' : (error.message || 'Could not get your location.');
+    dcSetPermissionStatus(statusId, message);
+  }
+}
+
+async function dcRequestNotificationPermission() {
+  const statusId = 'dcNotificationPermissionStatus';
+  dcSetPermissionStatus(statusId, 'Requesting notification permission…');
+  try {
+    const nativeNotifications = await dcGetNativeNotificationsPlugin();
+    if (nativeNotifications) {
+      let permission = await nativeNotifications.checkPermissions();
+      if (permission.display !== 'granted') permission = await nativeNotifications.requestPermissions();
+      if (permission.display === 'granted') {
+        dcSetPermissionStatus(statusId, 'Notifications enabled. DengueCast can now schedule local alerts.');
+      } else {
+        dcSetPermissionStatus(statusId, 'Notification permission was not granted. You can enable it in Android Settings.');
+      }
+      return;
+    }
+    if (!('Notification' in window)) throw new Error('Notifications are not supported by this browser.');
+    const result = await Notification.requestPermission();
+    dcSetPermissionStatus(statusId, result === 'granted' ? 'Notifications enabled for this browser.' : result === 'denied' ? 'Notifications blocked. Change this in browser/site settings.' : 'Notification permission was not granted.');
+  } catch (error) {
+    console.error('Notification permission error:', error);
+    dcSetPermissionStatus(statusId, error.message || 'Could not request notification permission.');
+  }
+}
+
+window.dcRequestLocationPermission = dcRequestLocationPermission;
+window.dcRequestNotificationPermission = dcRequestNotificationPermission;
+</script>
+
 </body>
 </html>
