@@ -1,20 +1,20 @@
+
 name: Build DengueCast Android APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: read
 
-env:
-  JAVA_VERSION: '17'
-  NODE_VERSION: '20'
-
 jobs:
   build-android:
+    name: Build Android APK
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,55 +22,72 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
+          node-version: '20'
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
+          java-version: '17'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
 
-      - name: Validate Capacitor asset sources
-        shell: bash
+      - name: Validate project files
         run: |
           set -e
-          test -f assets/icon.png
-          test -f assets/splash.png
+          test -f package.json
+          test -f capacitor.config.json
           test -f index.html
           test -f india_districts.geojson
           test -d data
+          test -f assets/icon.png
+          test -f assets/splash.png
 
-      - name: Prepare Capacitor web assets
-        shell: bash
+      - name: Prepare web assets
         run: |
           set -e
           rm -rf www
           mkdir -p www/data
+
           cp index.html www/index.html
           cp india_districts.geojson www/india_districts.geojson
           cp -R data/. www/data/
-          if [ -f manifest.json ]; then cp manifest.json www/manifest.json; fi
-          if [ -f service-worker.js ]; then cp service-worker.js www/service-worker.js; fi
-          if [ -d icons ]; then mkdir -p www/icons && cp -R icons/. www/icons/; fi
+
+          if [ -f manifest.json ]; then
+            cp manifest.json www/manifest.json
+          fi
+
+          if [ -f service-worker.js ]; then
+            cp service-worker.js www/service-worker.js
+          fi
+
+          if [ -d icons ]; then
+            mkdir -p www/icons
+            cp -R icons/. www/icons/
+          fi
 
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Generate native app icon and splash screen
+      - name: Generate app icon and splash screen
         run: npx capacitor-assets generate --android
 
-      - name: Sync Capacitor project
+      - name: Sync Capacitor
         run: npx cap sync android
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: DengueCast-debug-apk
