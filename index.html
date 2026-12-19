@@ -1471,11 +1471,6 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
       <div class="weather-kpi"><span>HIGH WEATHER SIGNAL</span><strong id="wxHigh">—</strong><small>Districts flagged by fixed rules</small></div>
       <div class="weather-kpi"><span>OUTLOOK WINDOW</span><strong>7–14d</strong><small>Weather forecast horizon</small></div>
     </div>
-    <div class="outlook-grid">
-      <div class="outlook-card"><h3>Districts to watch · weather-linked signal</h3><div id="wxDistrictList" class="outlook-list"><div class="outlook-status">Loading live weather observations and forecast…</div></div></div>
-      <div class="outlook-card"><h3>How this early outlook is calculated</h3><div class="outlook-explain"><ul><li>Starts with the district's existing CSV risk score as its historical baseline.</li><li>Adds a weather suitability signal when forecast temperature is 24–32°C and rainfall is 20–100 mm over 7 days.</li><li>Higher rainfall probability and persistent warm/wet conditions increase the signal; low rainfall reduces it.</li><li>Risk bands: Low 0–24, Moderate 25–49, High 50–74, Critical 75–100.</li></ul></div><div class="outlook-foot">Data: Open-Meteo forecast API (daily temperature, precipitation and precipitation probability). Updated automatically every 30 minutes. This is a transparent rule-based climate suitability indicator, not a clinically validated dengue case forecast.</div></div>
-    </div>
-    <div id="wxUpdated" class="outlook-status">Waiting for API response…</div>
   </section>
 
 
