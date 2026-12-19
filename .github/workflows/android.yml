@@ -59,6 +59,11 @@ jobs:
           cp india_districts.geojson www/india_districts.geojson
           cp -R data/. www/data/
 
+          if [ -d assets ]; then
+            mkdir -p www/assets
+            cp -R assets/. www/assets/
+          fi
+
           if [ -f manifest.json ]; then
             cp manifest.json www/manifest.json
           fi
