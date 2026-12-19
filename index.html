@@ -15,9 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style"
       content="black-translucent">
 
-<meta name="apple-mobile-web-app-title" content="Mosquito">
+<meta name="apple-mobile-web-app-title" content="DengueCast">
 
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -1159,7 +1160,7 @@ body{padding-bottom:82px}
 body.dc-dark .info-panel,body.dc-dark .modal-card,body.dc-dark .notification-panel,body.dc-dark .user-map-legend,body.dc-dark .leaflet-popup-content-wrapper,body.dc-dark .leaflet-popup-tip{background:#111c2e!important;color:#e5edf8!important;border-color:#26364d!important}body.dc-dark .info-panel p,body.dc-dark .modal-card label,body.dc-dark .modal-card p,body.dc-dark .notification-item,body.dc-dark .leaflet-popup-content{color:#d5dfed!important}body.dc-dark .profile-intro,body.dc-dark .profile-status-line{color:#9aabc2!important}body.dc-dark .modal-header{border-color:#26364d!important}body.dc-dark .form-group input,body.dc-dark .form-group select,body.dc-dark .form-group textarea{background:#0d1727!important;color:#e5edf8!important;border-color:#33445c!important}
 
 /* MULTI-PAGE APP SHELL + THEMES */
-.app-page{display:none}.app-page.active-page{display:block}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px;flex-wrap:wrap}.page-heading h2{font-size:24px;font-weight:900;color:var(--dc-text)}.page-heading p:not(.eyebrow){font-size:12px;color:var(--dc-muted);margin-top:5px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#2563eb;margin-bottom:6px}.primary-action,.secondary-action{border:0;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:900;cursor:pointer}.primary-action{background:#dc2626;color:white}.secondary-action{background:var(--dc-soft);color:var(--dc-text);border:1px solid var(--dc-border)}
+.app-page{display:none!important;width:100%}.app-page.active-page{display:block!important}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px;flex-wrap:wrap}.page-heading h2{font-size:24px;font-weight:900;color:var(--dc-text)}.page-heading p:not(.eyebrow){font-size:12px;color:var(--dc-muted);margin-top:5px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#2563eb;margin-bottom:6px}.primary-action,.secondary-action{border:0;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:900;cursor:pointer}.primary-action{background:#dc2626;color:white}.secondary-action{background:var(--dc-soft);color:var(--dc-text);border:1px solid var(--dc-border)}
 :root{--dc-bg:#f8fafc;--dc-card:#fff;--dc-text:#0f172a;--dc-muted:#64748b;--dc-border:#e2e8f0;--dc-soft:#f1f5f9}body{background:var(--dc-bg);color:var(--dc-text)}body.dc-dark{--dc-bg:#0b1220;--dc-card:#111c2e;--dc-text:#e5edf8;--dc-muted:#9aabc2;--dc-border:#26364d;--dc-soft:#1b2a40;background:var(--dc-bg);color:var(--dc-text)}
 body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark main .stat-card,body.dc-dark main .weather-section,body.dc-dark main .outlook-card,body.dc-dark main .map-card,body.dc-dark .analytics-panel,body.dc-dark .analytics-card,body.dc-dark .profile-page-card,body.dc-dark .case-item{background:var(--dc-card)!important;border-color:var(--dc-border)!important;color:var(--dc-text)}body.dc-dark h2,body.dc-dark h3,body.dc-dark .stat-value,body.dc-dark .weather-kpi strong,body.dc-dark .outlook-card h3,body.dc-dark .outlook-row strong,body.dc-dark .analytics-card strong,body.dc-dark .case-item strong{color:var(--dc-text)!important}body.dc-dark p,body.dc-dark small,body.dc-dark .stat-label,body.dc-dark .stat-sub,body.dc-dark .weather-head p,body.dc-dark .outlook-foot,body.dc-dark .outlook-explain{color:var(--dc-muted)}body.dc-dark input,body.dc-dark select,body.dc-dark textarea{background:#0d1727!important;color:#e5edf8!important;border-color:#33445c!important}body.dc-dark .weather-kpi,body.dc-dark .outlook-row,body.dc-dark .district-weather,body.dc-dark .analytics-weather-grid>div{background:#172438!important;border-color:#2a3b53!important}body.dc-dark .breadcrumb{color:var(--dc-muted)}
 .analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.analytics-card{background:var(--dc-card);border:1px solid var(--dc-border);border-radius:15px;padding:15px;box-shadow:0 4px 18px rgba(15,23,42,.04)}.analytics-card span{font-size:9px;font-weight:900;letter-spacing:.6px;color:var(--dc-muted)}.analytics-card strong{display:block;font-size:25px;color:var(--dc-text);margin:8px 0 3px}.analytics-card small{font-size:10px;color:var(--dc-muted)}.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.analytics-panel{background:var(--dc-card);border:1px solid var(--dc-border);border-radius:16px;padding:16px;min-width:0;margin-bottom:13px}.analytics-panel h3{font-size:14px;color:var(--dc-text);margin-bottom:5px}.analytics-panel>p{font-size:10px;color:var(--dc-muted);margin-bottom:13px}.wide-panel{grid-column:1/-1}.analytics-weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.analytics-weather-grid>div{padding:13px;background:var(--dc-soft);border-radius:11px}.analytics-weather-grid span{display:block;font-size:10px;color:var(--dc-muted)}.analytics-weather-grid strong{display:block;font-size:21px;margin-top:5px;color:var(--dc-text)}.analytics-weather-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.analytics-weather-row{padding:10px;border:1px solid var(--dc-border);border-radius:10px;font-size:11px}.analytics-weather-row strong{display:block;color:var(--dc-text)}.data-note{font-size:10px;color:var(--dc-muted);line-height:1.6;margin:12px 0}.case-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}.case-summary>div{padding:13px;background:var(--dc-card);border:1px solid var(--dc-border);border-radius:13px}.case-summary strong{display:block;font-size:21px;color:var(--dc-text)}.case-summary span{font-size:10px;color:var(--dc-muted)}.case-list-toolbar{display:flex;gap:8px;margin-bottom:12px}.case-list-toolbar input{flex:1;min-width:0}.case-list-toolbar input,.case-list-toolbar select{padding:11px;border:1px solid var(--dc-border);border-radius:10px;background:var(--dc-card);color:var(--dc-text)}.new-case-list{display:grid;gap:9px}.case-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--dc-card);border:1px solid var(--dc-border);border-radius:14px;cursor:pointer}.case-item-main{min-width:0}.case-item strong{display:block;color:var(--dc-text);font-size:13px}.case-item small{display:block;color:var(--dc-muted);font-size:10px;margin-top:4px}.case-item-count{font-size:17px;font-weight:900;color:#dc2626;white-space:nowrap}.case-item-actions{display:flex;gap:6px}.case-item-actions button{border:0;border-radius:8px;padding:8px;background:var(--dc-soft);color:var(--dc-text);font-size:10px;font-weight:800}.empty-state{padding:30px;text-align:center;border:1px dashed var(--dc-border);border-radius:14px;color:var(--dc-muted);font-size:12px}.profile-page-card{display:flex;align-items:center;gap:14px;padding:17px;background:var(--dc-card);border:1px solid var(--dc-border);border-radius:16px;margin-bottom:13px}.profile-avatar{width:54px;height:54px;border-radius:16px;background:var(--dc-soft);display:grid;place-items:center;font-size:25px}.profile-page-main{flex:1;min-width:0}.profile-page-main h3{font-size:15px;color:var(--dc-text)}.profile-page-main p{font-size:11px;color:var(--dc-muted);margin:4px 0}.profile-chip{font-size:9px;color:#2563eb;font-weight:900}.profile-settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.theme-choice{display:flex;gap:7px;flex-wrap:wrap}.theme-choice button{border:1px solid var(--dc-border);background:var(--dc-soft);color:var(--dc-text);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800}.case-detail-modal{position:fixed;inset:0;background:rgba(2,6,23,.65);z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}.case-detail-modal.show{display:flex}.case-detail-card{width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--dc-card);color:var(--dc-text);border-radius:18px;padding:20px}.case-detail-card h3{margin-bottom:12px}.case-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.case-detail-grid div{padding:10px;background:var(--dc-soft);border-radius:10px}.case-detail-grid span{display:block;font-size:9px;color:var(--dc-muted)}.case-detail-grid strong{font-size:12px;display:block;margin-top:4px}.case-detail-actions{display:flex;gap:8px;margin-top:14px}.case-detail-actions button{flex:1}
@@ -1170,7 +1171,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 #dcBrandSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;background:radial-gradient(circle at 50% 38%,#18345a 0%,#0b1730 48%,#07101f 100%);color:#fff;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #dcBrandSplash.dc-splash-hide{opacity:0;visibility:hidden;pointer-events:none}
 .dc-splash-logo{width:118px;height:118px;display:grid;place-items:center;border-radius:32px;background:linear-gradient(145deg,#fff,#eaf4ff);box-shadow:0 20px 55px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.18);animation:dcSplashFloat 1.8s ease-in-out infinite}
-.dc-splash-logo svg{width:88px;height:88px}
+.dc-splash-logo img{width:88px;height:88px;object-fit:contain;border-radius:18px}
 .dc-splash-name{font-size:29px;font-weight:900;letter-spacing:.4px}
 .dc-splash-tag{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:#a9c6e8;font-weight:800}
 .dc-splash-loader{width:100px;height:3px;margin-top:18px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
@@ -1183,7 +1184,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 /* Crisp inline SVG icon system */
 .dc-inline-icon{width:22px;height:22px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:5px}
 .brand-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#e0f2fe,#bfdbfe);box-shadow:0 5px 16px rgba(37,99,235,.13)}
-.brand-mark{width:29px;height:29px;fill:none;stroke:#1d4ed8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark{display:block;width:34px;height:34px;object-fit:contain;border-radius:8px}
 .header-icon-btn svg,.bottom-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .outlook-grid{grid-template-columns:minmax(0,1fr)}
 
@@ -1194,17 +1195,8 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 
 <!-- DengueCast branded launch screen -->
 <div id="dcBrandSplash" role="status" aria-label="Starting DengueCast">
-  <div class="dc-splash-logo" aria-hidden="true">
-    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M60 8 101 24v31c0 27-16 46-41 57C35 101 19 82 19 55V24L60 8Z" fill="#10294B"/>
-      <path d="M60 16 94 29v26c0 22-12 38-34 49C38 93 26 77 26 55V29L60 16Z" stroke="#38BDF8" stroke-width="3"/>
-      <g stroke="#F04452" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m60 35 0 40M60 45 43 31M60 45 77 31M60 57 39 61M60 57 81 61M60 72 45 88M60 72 75 88"/>
-        <path d="m56 34-8-7M64 34l8-7"/>
-      </g>
-      <circle cx="60" cy="34" r="7" fill="#F04452"/>
-      <path d="M60 79c-8-8-19-3-19 7 0 8 9 13 19 20 10-7 19-12 19-20 0-10-11-15-19-7Z" fill="#38BDF8"/>
-    </svg>
+  <div class="dc-splash-logo">
+    <img src="./assets/icon.png" alt="DengueCast logo" width="88" height="88">
   </div>
   <div class="dc-splash-name">DengueCast</div>
   <div class="dc-splash-tag">India Dengue Intelligence</div>
@@ -1223,14 +1215,8 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
     <div class="brand">
 
       <div class="brand-icon">
-  <img
-    class="brand-mark"
-    src="./assets/icon.png"
-    alt="DengueCast logo"
-    width="34"
-    height="34"
-  >
-</div>
+        <img class="brand-mark" src="./assets/icon.png" alt="DengueCast logo" width="34" height="34">
+      </div>
 
       <div>
         <h1>DengueCast</h1>
@@ -1669,8 +1655,6 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
   <button onclick="dismissNearbyAlert()" aria-label="Close alert">✕</button>
 </div>
 
-  </section><!-- /page-map -->
-
   <!-- LIVE CLIMATE SIGNAL & EARLY OUTLOOK -->
   <section class="weather-section" id="weatherOutlook">
     <div class="weather-head">
@@ -1690,8 +1674,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
     <div id="wxUpdated" class="outlook-status">Waiting for API response…</div>
   </section>
 
-
-
+  </section><!-- /page-map -->
 
   <section id="page-analytics" class="app-page">
     <div class="page-heading"><div><p class="eyebrow">DENGUECAST / INSIGHTS</p><h2>Analytics & climate intelligence</h2><p>Historical district dataset combined with live Open-Meteo forecasts.</p></div><button class="secondary-action" onclick="dcRefreshAnalytics()">↻ Refresh</button></div>
@@ -5890,7 +5873,8 @@ function dcNav(section) {
   document.querySelectorAll(".bottom-nav button").forEach(button => button.classList.remove("active"));
   const active = document.getElementById({map:"dcNavMap",analytics:"dcNavAnalytics",cases:"dcNavCases",profile:"dcNavProfile"}[section]);
   if(active) active.classList.add("active");
-  document.querySelector(".new-case-button").style.display = section === "map" ? "block" : "none";
+  const reportButton = document.querySelector(".new-case-button");
+  if (reportButton) reportButton.style.display = section === "map" ? "block" : "none";
   dcCloseNotifications();
   if(section === "map") {
     setTimeout(()=>{ if(typeof map !== "undefined" && typeof map.invalidateSize === "function") map.invalidateSize(); },180);
