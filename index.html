@@ -1154,6 +1154,17 @@ body{padding-bottom:82px}
 .outlook-explain{font-size:10px;color:#475569;line-height:1.6}.outlook-explain li{margin:5px 0 5px 15px}.outlook-foot{margin-top:12px;border-top:1px solid #edf1f6;padding-top:10px;color:#64748b;font-size:9px;line-height:1.6}.outlook-status{font-size:10px;color:#64748b;margin-top:10px}.district-weather{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}.district-weather h4{font-size:11px;margin-bottom:7px}.district-weather p{font-size:10px;color:#475569;line-height:1.55}.outlook-warning{padding:10px;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:10px;line-height:1.55;margin-top:10px}
 @media(max-width:700px){.weather-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.outlook-grid{grid-template-columns:1fr}.weather-section{padding:13px}.weather-kpi strong{font-size:19px}}
 
+
+
+body.dc-dark .info-panel,body.dc-dark .modal-card,body.dc-dark .notification-panel,body.dc-dark .user-map-legend,body.dc-dark .leaflet-popup-content-wrapper,body.dc-dark .leaflet-popup-tip{background:#111c2e!important;color:#e5edf8!important;border-color:#26364d!important}body.dc-dark .info-panel p,body.dc-dark .modal-card label,body.dc-dark .modal-card p,body.dc-dark .notification-item,body.dc-dark .leaflet-popup-content{color:#d5dfed!important}body.dc-dark .profile-intro,body.dc-dark .profile-status-line{color:#9aabc2!important}body.dc-dark .modal-header{border-color:#26364d!important}body.dc-dark .form-group input,body.dc-dark .form-group select,body.dc-dark .form-group textarea{background:#0d1727!important;color:#e5edf8!important;border-color:#33445c!important}
+
+/* MULTI-PAGE APP SHELL + THEMES */
+.app-page{display:none}.app-page.active-page{display:block}.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px;flex-wrap:wrap}.page-heading h2{font-size:24px;font-weight:900;color:var(--dc-text)}.page-heading p:not(.eyebrow){font-size:12px;color:var(--dc-muted);margin-top:5px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:900;color:#2563eb;margin-bottom:6px}.primary-action,.secondary-action{border:0;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:900;cursor:pointer}.primary-action{background:#dc2626;color:white}.secondary-action{background:var(--dc-soft);color:var(--dc-text);border:1px solid var(--dc-border)}
+:root{--dc-bg:#f8fafc;--dc-card:#fff;--dc-text:#0f172a;--dc-muted:#64748b;--dc-border:#e2e8f0;--dc-soft:#f1f5f9}body{background:var(--dc-bg);color:var(--dc-text)}body.dc-dark{--dc-bg:#0b1220;--dc-card:#111c2e;--dc-text:#e5edf8;--dc-muted:#9aabc2;--dc-border:#26364d;--dc-soft:#1b2a40;background:var(--dc-bg);color:var(--dc-text)}
+body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark main .stat-card,body.dc-dark main .weather-section,body.dc-dark main .outlook-card,body.dc-dark main .map-card,body.dc-dark .analytics-panel,body.dc-dark .analytics-card,body.dc-dark .profile-page-card,body.dc-dark .case-item{background:var(--dc-card)!important;border-color:var(--dc-border)!important;color:var(--dc-text)}body.dc-dark h2,body.dc-dark h3,body.dc-dark .stat-value,body.dc-dark .weather-kpi strong,body.dc-dark .outlook-card h3,body.dc-dark .outlook-row strong,body.dc-dark .analytics-card strong,body.dc-dark .case-item strong{color:var(--dc-text)!important}body.dc-dark p,body.dc-dark small,body.dc-dark .stat-label,body.dc-dark .stat-sub,body.dc-dark .weather-head p,body.dc-dark .outlook-foot,body.dc-dark .outlook-explain{color:var(--dc-muted)}body.dc-dark input,body.dc-dark select,body.dc-dark textarea{background:#0d1727!important;color:#e5edf8!important;border-color:#33445c!important}body.dc-dark .weather-kpi,body.dc-dark .outlook-row,body.dc-dark .district-weather,body.dc-dark .analytics-weather-grid>div{background:#172438!important;border-color:#2a3b53!important}body.dc-dark .breadcrumb{color:var(--dc-muted)}
+.analytics-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.analytics-card{background:var(--dc-card);border:1px solid var(--dc-border);border-radius:15px;padding:15px;box-shadow:0 4px 18px rgba(15,23,42,.04)}.analytics-card span{font-size:9px;font-weight:900;letter-spacing:.6px;color:var(--dc-muted)}.analytics-card strong{display:block;font-size:25px;color:var(--dc-text);margin:8px 0 3px}.analytics-card small{font-size:10px;color:var(--dc-muted)}.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.analytics-panel{background:var(--dc-card);border:1px solid var(--dc-border);border-radius:16px;padding:16px;min-width:0;margin-bottom:13px}.analytics-panel h3{font-size:14px;color:var(--dc-text);margin-bottom:5px}.analytics-panel>p{font-size:10px;color:var(--dc-muted);margin-bottom:13px}.wide-panel{grid-column:1/-1}.analytics-weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.analytics-weather-grid>div{padding:13px;background:var(--dc-soft);border-radius:11px}.analytics-weather-grid span{display:block;font-size:10px;color:var(--dc-muted)}.analytics-weather-grid strong{display:block;font-size:21px;margin-top:5px;color:var(--dc-text)}.analytics-weather-rows{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.analytics-weather-row{padding:10px;border:1px solid var(--dc-border);border-radius:10px;font-size:11px}.analytics-weather-row strong{display:block;color:var(--dc-text)}.data-note{font-size:10px;color:var(--dc-muted);line-height:1.6;margin:12px 0}.case-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}.case-summary>div{padding:13px;background:var(--dc-card);border:1px solid var(--dc-border);border-radius:13px}.case-summary strong{display:block;font-size:21px;color:var(--dc-text)}.case-summary span{font-size:10px;color:var(--dc-muted)}.case-list-toolbar{display:flex;gap:8px;margin-bottom:12px}.case-list-toolbar input{flex:1;min-width:0}.case-list-toolbar input,.case-list-toolbar select{padding:11px;border:1px solid var(--dc-border);border-radius:10px;background:var(--dc-card);color:var(--dc-text)}.new-case-list{display:grid;gap:9px}.case-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--dc-card);border:1px solid var(--dc-border);border-radius:14px;cursor:pointer}.case-item-main{min-width:0}.case-item strong{display:block;color:var(--dc-text);font-size:13px}.case-item small{display:block;color:var(--dc-muted);font-size:10px;margin-top:4px}.case-item-count{font-size:17px;font-weight:900;color:#dc2626;white-space:nowrap}.case-item-actions{display:flex;gap:6px}.case-item-actions button{border:0;border-radius:8px;padding:8px;background:var(--dc-soft);color:var(--dc-text);font-size:10px;font-weight:800}.empty-state{padding:30px;text-align:center;border:1px dashed var(--dc-border);border-radius:14px;color:var(--dc-muted);font-size:12px}.profile-page-card{display:flex;align-items:center;gap:14px;padding:17px;background:var(--dc-card);border:1px solid var(--dc-border);border-radius:16px;margin-bottom:13px}.profile-avatar{width:54px;height:54px;border-radius:16px;background:var(--dc-soft);display:grid;place-items:center;font-size:25px}.profile-page-main{flex:1;min-width:0}.profile-page-main h3{font-size:15px;color:var(--dc-text)}.profile-page-main p{font-size:11px;color:var(--dc-muted);margin:4px 0}.profile-chip{font-size:9px;color:#2563eb;font-weight:900}.profile-settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.theme-choice{display:flex;gap:7px;flex-wrap:wrap}.theme-choice button{border:1px solid var(--dc-border);background:var(--dc-soft);color:var(--dc-text);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800}.case-detail-modal{position:fixed;inset:0;background:rgba(2,6,23,.65);z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}.case-detail-modal.show{display:flex}.case-detail-card{width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--dc-card);color:var(--dc-text);border-radius:18px;padding:20px}.case-detail-card h3{margin-bottom:12px}.case-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.case-detail-grid div{padding:10px;background:var(--dc-soft);border-radius:10px}.case-detail-grid span{display:block;font-size:9px;color:var(--dc-muted)}.case-detail-grid strong{font-size:12px;display:block;margin-top:4px}.case-detail-actions{display:flex;gap:8px;margin-top:14px}.case-detail-actions button{flex:1}
+@media(max-width:700px){.analytics-kpis{grid-template-columns:repeat(2,1fr)}.analytics-grid{grid-template-columns:1fr}.wide-panel{grid-column:auto}.profile-settings-grid{grid-template-columns:1fr}.page-heading h2{font-size:21px}.analytics-weather-rows{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -1189,7 +1200,7 @@ body{padding-bottom:82px}
       <button class="header-icon-btn" type="button" onclick="dcToggleNotifications()" aria-label="Notifications" title="Notifications">
         🔔<span id="dcNotificationCount" class="notification-count">0</span>
       </button>
-      <button class="header-icon-btn" type="button" onclick="dcOpenProfile()" aria-label="Open profile" title="Profile">👤</button>
+      <button class="header-icon-btn" type="button" onclick="dcToggleTheme()" aria-label="Toggle theme" title="Dark / light theme">🌙</button><button class="header-icon-btn" type="button" onclick="dcNav('profile')" aria-label="Open profile" title="Profile">👤</button>
     </div>
 
   </div>
@@ -1219,7 +1230,7 @@ body{padding-bottom:82px}
 <main>
 
   <div id="errorBox"></div>
-
+  <section id="page-map" class="app-page active-page">
 
   <!-- SEARCH -->
 
@@ -1630,6 +1641,37 @@ body{padding-bottom:82px}
   <button onclick="dismissNearbyAlert()" aria-label="Close alert">✕</button>
 </div>
 
+  </section><!-- /page-map -->
+
+  <section id="page-analytics" class="app-page">
+    <div class="page-heading"><div><p class="eyebrow">DENGUECAST / INSIGHTS</p><h2>Analytics & climate intelligence</h2><p>Historical district dataset combined with live Open-Meteo forecasts.</p></div><button class="secondary-action" onclick="dcRefreshAnalytics()">↻ Refresh</button></div>
+    <div class="analytics-kpis">
+      <article class="analytics-card"><span>DATASET CASES</span><strong id="anCases">—</strong><small>Sum of district CSV records</small></article>
+      <article class="analytics-card"><span>DATASET DEATHS</span><strong id="anDeaths">—</strong><small>Sum of district CSV records</small></article>
+      <article class="analytics-card"><span>HIGH / CRITICAL DISTRICTS</span><strong id="anHigh">—</strong><small>Existing dataset risk levels</small></article>
+      <article class="analytics-card"><span>WEATHER SAMPLE</span><strong id="anWeather">—</strong><small>Districts with live forecast data</small></article>
+    </div>
+    <div class="analytics-grid">
+      <article class="analytics-panel"><h3>Highest reported case districts</h3><p>Ranked from the loaded district dataset.</p><canvas id="casesChart" height="250"></canvas></article>
+      <article class="analytics-panel"><h3>Risk distribution</h3><p>Counts by existing dataset risk category.</p><canvas id="riskChart" height="250"></canvas></article>
+      <article class="analytics-panel wide-panel"><h3>Live climate outlook</h3><p>Forecast temperature and rainfall across the currently sampled districts. Values update with Open-Meteo.</p><div class="analytics-weather-grid"><div><span>Mean temperature</span><strong id="anTemp">—</strong></div><div><span>Mean 7-day rainfall</span><strong id="anRain">—</strong></div><div><span>High climate signals</span><strong id="anClimateHigh">—</strong></div></div><div id="anWeatherRows" class="analytics-weather-rows">Weather data will appear after the first API refresh.</div><small class="data-note">Climate signal is a transparent heuristic, not a validated epidemiological prediction. Weather is not equivalent to reported dengue incidence.</small></article>
+    </div>
+  </section>
+
+  <section id="page-cases" class="app-page">
+    <div class="page-heading"><div><p class="eyebrow">SURVEILLANCE REGISTER</p><h2>Newly added cases</h2><p>Case reports submitted from this browser/device.</p></div><button class="primary-action" onclick="openCaseModal()">＋ Add case</button></div>
+    <div class="case-summary"><div><strong id="caseRecordCount">0</strong><span>Reports</span></div><div><strong id="caseTotalCount">0</strong><span>Cases reported</span></div><div><strong id="caseLastAdded">—</strong><span>Latest report</span></div></div>
+    <div class="case-list-toolbar"><input id="caseListSearch" type="search" placeholder="Search district, state or source…" oninput="dcRenderCases()"><select id="caseListSort" onchange="dcRenderCases()"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cases">Most cases</option></select></div>
+    <div id="newCaseList" class="new-case-list"><div class="empty-state">No reports added yet. Use “Add case” to submit the first report.</div></div>
+    <p class="data-note">Reports are currently saved in this browser's local storage, matching the original app behaviour. They are not automatically shared with other devices or users.</p>
+  </section>
+
+  <section id="page-profile" class="app-page">
+    <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Profile & preferences</h2><p>Manage your local profile, privacy and app appearance.</p></div></div>
+    <article class="profile-page-card"><div class="profile-avatar">👤</div><div class="profile-page-main"><h3 id="profilePageName">DengueCast User</h3><p id="profilePageEmail">Anonymous session</p><span class="profile-chip">Personal settings</span></div><button class="secondary-action" onclick="dcOpenProfile()">Edit profile</button></article>
+    <div class="profile-settings-grid"><article class="analytics-panel"><h3>Appearance</h3><p>Choose the interface theme for this device.</p><div class="theme-choice"><button onclick="dcSetTheme('light')">☀ Light</button><button onclick="dcSetTheme('dark')">☾ Dark</button><button onclick="dcSetTheme('system')">◐ System</button></div></article><article class="analytics-panel"><h3>Privacy & location</h3><p>Your location sharing is optional. Review the current setting in profile controls.</p><button class="secondary-action" onclick="dcOpenProfile()">Privacy settings</button></article><article class="analytics-panel"><h3>Data & app</h3><p>Case reports entered on this device are stored locally.</p><button class="secondary-action" onclick="dcNav('cases')">View my case reports</button></article></div>
+  </section>
+
 </main>
 
 
@@ -1646,8 +1688,8 @@ body{padding-bottom:82px}
 
 <nav class="bottom-nav" aria-label="Main navigation">
   <button id="dcNavMap" class="active" type="button" onclick="dcNav('map')"><span>🗺️</span>Map</button>
-  <button id="dcNavAlerts" type="button" onclick="dcNav('alerts')"><span>🔔</span>Alerts</button>
-  <button id="dcNavReport" type="button" onclick="dcNav('report')"><span>➕</span>Report</button>
+  <button id="dcNavAnalytics" type="button" onclick="dcNav('analytics')"><span>📊</span>Analytics</button>
+  <button id="dcNavCases" type="button" onclick="dcNav('cases')"><span>🧾</span>New Cases</button>
   <button id="dcNavProfile" type="button" onclick="dcNav('profile')"><span>👤</span>Profile</button>
 </nav>
 
@@ -1947,9 +1989,8 @@ body{padding-bottom:82px}
 </div>
 
 
-<script
-  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
 <!-- Firebase compat SDK: keeps the existing non-module app scripts working -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -4756,15 +4797,11 @@ body{padding-bottom:82px}
 
 
     localStorage.setItem(
-
       "denguecast_new_cases",
-
-      JSON.stringify(
-        existing
-      )
-
+      JSON.stringify(existing)
     );
-
+    if (typeof dcRenderCases === "function") dcRenderCases();
+    if (typeof dcAddNotification === "function") dcAddNotification("New case report added", `${district}, ${state} · ${cases} case(s)`);
 
     alert(
 
@@ -5588,6 +5625,7 @@ function stopNearbyAlerts() {
     document.getElementById('wxRain').textContent=fmt(avgR.reduce((a,b)=>a+b,0)/avgR.length)+' mm';
     document.getElementById('wxHigh').textContent=String(valid.filter(x=>x.score>=50).length);
     document.getElementById('weatherLiveState').textContent='LIVE WEATHER';
+    if(window.dcSetWeatherAnalytics) window.dcSetWeatherAnalytics(valid);
     list.innerHTML='';
     valid.sort((a,b)=>b.score-a.score).slice(0,6).forEach(item=>{
       const el=document.createElement('div');el.className='outlook-row';
@@ -5773,21 +5811,22 @@ function dcCloseProfile() {
 }
 
 function dcNav(section) {
+  const pages = {map:"page-map", analytics:"page-analytics", cases:"page-cases", profile:"page-profile"};
+  document.querySelectorAll(".app-page").forEach(page => page.classList.toggle("active-page", page.id === pages[section]));
   document.querySelectorAll(".bottom-nav button").forEach(button => button.classList.remove("active"));
-  const active = document.getElementById({
-    map: "dcNavMap", alerts: "dcNavAlerts", report: "dcNavReport", profile: "dcNavProfile"
-  }[section]);
-  if (active) active.classList.add("active");
-
-  if (section === "map") {
-    dcCloseNotifications();
-    document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
-  } else if (section === "alerts") {
-    dcToggleNotifications();
-  } else if (section === "report") {
-    openCaseModal();
-  } else if (section === "profile") {
-    dcOpenProfile();
+  const active = document.getElementById({map:"dcNavMap",analytics:"dcNavAnalytics",cases:"dcNavCases",profile:"dcNavProfile"}[section]);
+  if(active) active.classList.add("active");
+  document.querySelector(".new-case-button").style.display = section === "map" ? "block" : "none";
+  dcCloseNotifications();
+  if(section === "map") {
+    setTimeout(()=>{ if(typeof map !== "undefined" && typeof map.invalidateSize === "function") map.invalidateSize(); },180);
+    window.scrollTo({top:0,behavior:"smooth"});
+  } else if(section === "analytics") {
+    dcRefreshAnalytics(); window.scrollTo({top:0,behavior:"smooth"});
+  } else if(section === "cases") {
+    dcRenderCases(); window.scrollTo({top:0,behavior:"smooth"});
+  } else if(section === "profile") {
+    dcRefreshProfilePage(); window.scrollTo({top:0,behavior:"smooth"});
   }
 }
 
@@ -6078,6 +6117,7 @@ async function dcSaveProfile() {
     }
 
     dcCloseProfile();
+    if (typeof dcRefreshProfilePage === "function") dcRefreshProfilePage();
     dcAddNotification("Profile updated", `Your status is set to ${dcProfileStatus}.`);
   } catch (error) {
     console.error("Profile save error:", error);
@@ -6137,6 +6177,81 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 60000);
 });
 </script>
+
+<script>
+/* DengueCast four-tab application layer */
+let dcCasesChart=null, dcRiskChart=null, dcSelectedCase=null, dcTempChartData=[];
+function dcSetTheme(mode){
+  const chosen=mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
+  document.body.classList.toggle('dc-dark',chosen==='dark');
+  localStorage.setItem('denguecast_theme',mode);
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=chosen==='dark'?'#0b1220':'#ffffff';
+  const btn=document.querySelector('button[aria-label="Toggle theme"]');if(btn)btn.textContent=chosen==='dark'?'☀️':'🌙';
+  if(dcCasesChart)dcCasesChart.update();if(dcRiskChart)dcRiskChart.update();
+}
+function dcToggleTheme(){dcSetTheme(document.body.classList.contains('dc-dark')?'light':'dark')}
+function dcRefreshProfilePage(){
+  const name=localStorage.getItem('denguecast_display_name')||'DengueCast User';
+  const n=document.getElementById('profilePageName');if(n)n.textContent=name;
+  const e=document.getElementById('profilePageEmail');if(e)e.textContent=dcCurrentUser?.isAnonymous?'Anonymous session':(dcCurrentUser?.email||'Signed-in account');
+}
+function dcGetReports(){try{return JSON.parse(localStorage.getItem('denguecast_new_cases')||'[]')}catch(e){return []}}
+function dcRenderCases(){
+  const host=document.getElementById('newCaseList');if(!host)return;
+  const q=(document.getElementById('caseListSearch')?.value||'').toLowerCase();const sort=document.getElementById('caseListSort')?.value||'newest';
+  let items=dcGetReports().filter(x=>[x.state,x.district,x.source,x.date].join(' ').toLowerCase().includes(q));
+  items.sort((a,b)=>sort==='oldest'?new Date(a.createdAt)-new Date(b.createdAt):sort==='cases'?(Number(b.cases)||0)-(Number(a.cases)||0):new Date(b.createdAt)-new Date(a.createdAt));
+  const all=dcGetReports();document.getElementById('caseRecordCount').textContent=all.length;document.getElementById('caseTotalCount').textContent=all.reduce((n,x)=>n+(Number(x.cases)||0),0);
+  document.getElementById('caseLastAdded').textContent=all.length?new Date(all.reduce((a,b)=>new Date(a.createdAt)>new Date(b.createdAt)?a:b).createdAt).toLocaleDateString():'—';
+  if(!items.length){host.innerHTML='<div class="empty-state">'+(all.length?'No reports match your search.':'No reports added yet. Use “Add case” to submit the first report.')+'</div>';return;}
+  host.innerHTML='';items.forEach(item=>{
+    const el=document.createElement('article');el.className='case-item';el.onclick=()=>dcShowCaseDetail(item.id);
+    const main=document.createElement('div');main.className='case-item-main';const title=document.createElement('strong');title.textContent=(item.district||'Unknown district')+', '+(item.state||'');const meta=document.createElement('small');meta.textContent=`${item.date||'Date not set'} · ${item.source||'Source not set'} · ${Number(item.deaths)||0} deaths`;main.append(title,meta);
+    const count=document.createElement('div');count.className='case-item-count';count.textContent=`${Number(item.cases)||0} cases`;
+    const actions=document.createElement('div');actions.className='case-item-actions';const details=document.createElement('button');details.textContent='Details';details.onclick=(event)=>{event.stopPropagation();dcShowCaseDetail(item.id)};const map=document.createElement('button');map.textContent='Show on map';map.onclick=(event)=>{event.stopPropagation();dcShowCaseOnMap(item.id)};actions.append(details,map);el.append(main,count,actions);host.appendChild(el);
+  });
+}
+function dcFindDistrict(item){if(typeof districtRows==='undefined')return null;return districtRows.find(r=>String(r.District).toLowerCase()===String(item.district).toLowerCase()&&String(r.State).toLowerCase()===String(item.state).toLowerCase())||null}
+function dcShowCaseOnMap(id){const item=dcGetReports().find(x=>x.id===id);if(!item)return;let lat=Number(item.latitude),lng=Number(item.longitude);if(!Number.isFinite(lat)||!Number.isFinite(lng)||(!lat&&!lng)){const row=dcFindDistrict(item);lat=Number(row?.Latitude);lng=Number(row?.Longitude)}if(!Number.isFinite(lat)||!Number.isFinite(lng)||(!lat&&!lng)){alert('No map coordinates are available for this report or district.');return;}dcNav('map');setTimeout(()=>{if(typeof map !== "undefined"){map.setView([lat,lng],9);if(window.L){const marker=L.marker([lat,lng]).addTo(map).bindPopup(`<b>${String(item.district).replace(/[<>]/g,'')}</b><br>${Number(item.cases)||0} reported case(s)<br>${item.date||''}`).openPopup();setTimeout(()=>{try{map.removeLayer(marker)}catch(e){}},12000)}}},250)}
+function dcShowCaseDetail(id){const item=dcGetReports().find(x=>x.id===id);if(!item)return;dcSelectedCase=id;let modal=document.getElementById('caseDetailModal');if(!modal){modal=document.createElement('div');modal.id='caseDetailModal';modal.className='case-detail-modal';modal.innerHTML='<div class="case-detail-card"><div style="display:flex;justify-content:space-between;gap:10px"><h3>Case report details</h3><button class="secondary-action" onclick="dcCloseCaseDetail()">✕</button></div><div id="caseDetailBody"></div><div class="case-detail-actions"><button class="primary-action" onclick="dcShowCaseOnMap(dcSelectedCase)">Show on map</button><button class="secondary-action" onclick="dcCloseCaseDetail()">Close</button></div></div>';document.body.appendChild(modal)}
+ const fields=[['District',item.district],['State',item.state],['Reported date',item.date],['Cases',item.cases],['Deaths',item.deaths],['Source',item.source],['Latitude',item.latitude??'Not supplied'],['Longitude',item.longitude??'Not supplied'],['Created',item.createdAt?new Date(item.createdAt).toLocaleString():'—'],['Notes',item.notes||'No notes']];document.getElementById('caseDetailBody').innerHTML='<div class="case-detail-grid">'+fields.map(([k,v])=>`<div><span>${k}</span><strong>${String(v??'—').replace(/[<>]/g,'')}</strong></div>`).join('')+'</div>';modal.classList.add('show');modal.onclick=e=>{if(e.target===modal)dcCloseCaseDetail()}}
+function dcCloseCaseDetail(){document.getElementById('caseDetailModal')?.classList.remove('show')}
+function dcRefreshAnalytics(){
+  if(typeof districtRows==='undefined'||!districtRows.length)return;
+  const rows=districtRows;
+  const total=rows.reduce((n,r)=>n+(Number(r.Total_Cases)||0),0);
+  const deaths=rows.reduce((n,r)=>n+(Number(r.Total_Deaths)||0),0);
+  const high=rows.filter(r=>['HIGH','CRITICAL'].includes(String(r.Risk_Level||'').toUpperCase())).length;
+  document.getElementById('anCases').textContent=total.toLocaleString();
+  document.getElementById('anDeaths').textContent=deaths.toLocaleString();
+  document.getElementById('anHigh').textContent=high.toLocaleString();
+  const top=[...rows].sort((a,b)=>(Number(b.Total_Cases)||0)-(Number(a.Total_Cases)||0)).slice(0,8);
+  const labels=top.map(r=>r.District);
+  const values=top.map(r=>Number(r.Total_Cases)||0);
+  const risks=['Low','Moderate','High','Critical'].map(level=>rows.filter(r=>String(r.Risk_Level||'').toLowerCase()===level.toLowerCase()).length);
+  if(window.Chart){
+    const dark=document.body.classList.contains('dc-dark');
+    const tick=dark?'#a9bad0':'#64748b';
+    if(dcCasesChart)dcCasesChart.destroy();
+    dcCasesChart=new Chart(document.getElementById('casesChart'),{
+      type:'bar',
+      data:{labels,datasets:[{label:'Reported cases',data:values,borderRadius:7,backgroundColor:'#3b82f6'}]},
+      options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tick}},y:{beginAtZero:true,ticks:{color:tick},grid:{color:dark?'#26364d':'#e2e8f0'}}}}
+    });
+    if(dcRiskChart)dcRiskChart.destroy();
+    dcRiskChart=new Chart(document.getElementById('riskChart'),{
+      type:'doughnut',
+      data:{labels:['Low','Moderate','High','Critical'],datasets:[{data:risks,backgroundColor:['#22c55e','#f59e0b','#f97316','#dc2626'],borderWidth:0}]},
+      options:{responsive:true,plugins:{legend:{position:'bottom',labels:{color:tick}}}}
+    });
+  }
+  document.getElementById('anWeather').textContent=String(dcTempChartData.length||0);
+  document.getElementById('anWeatherRows').innerHTML=dcTempChartData.length?dcTempChartData.slice().sort((a,b)=>b.score-a.score).slice(0,6).map(x=>`<div class="analytics-weather-row"><strong>${x.district}, ${x.state}</strong>${x.level} · ${x.score}/100 · ${x.avgTemp===null?'—':x.avgTemp.toFixed(1)+'°C'} · ${x.rain7.toFixed(1)} mm / 7d</div>`).join(''):'Weather API response is pending. The historical dataset charts are available.';
+}
+window.dcSetWeatherAnalytics=function(items){dcTempChartData=items||[];const valid=dcTempChartData.filter(x=>x.avgTemp!==null);document.getElementById('anWeather').textContent=String(items.length);document.getElementById('anTemp').textContent=valid.length?(valid.reduce((a,x)=>a+x.avgTemp,0)/valid.length).toFixed(1)+'°C':'—';document.getElementById('anRain').textContent=items.length?(items.reduce((a,x)=>a+x.rain7,0)/items.length).toFixed(1)+' mm':'—';document.getElementById('anClimateHigh').textContent=String(items.filter(x=>x.score>=50).length);dcRefreshAnalytics()};
+document.addEventListener('DOMContentLoaded',()=>{dcSetTheme(localStorage.getItem('denguecast_theme')||'system');dcRenderCases();dcRefreshProfilePage();});
+</script>
+
 <script>
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
