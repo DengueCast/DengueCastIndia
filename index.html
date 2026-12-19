@@ -1698,17 +1698,17 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
   </section>
 
   <section id="page-cases" class="app-page">
-    <div class="page-heading"><div><p class="eyebrow">SURVEILLANCE REGISTER</p><h2>Newly added cases</h2><p>Case reports submitted from this browser/device.</p></div><button class="primary-action" onclick="openCaseModal()">＋ Add case</button></div>
+    <div class="page-heading"><div><p class="eyebrow">SURVEILLANCE REGISTER</p><h2>Newly added cases</h2><p>Case reports are saved on this device and synced to your Firebase account when connected.</p></div><button class="primary-action" onclick="openCaseModal()">＋ Add case</button></div>
     <div class="case-summary"><div><strong id="caseRecordCount">0</strong><span>Reports</span></div><div><strong id="caseTotalCount">0</strong><span>Cases reported</span></div><div><strong id="caseLastAdded">—</strong><span>Latest report</span></div></div>
     <div class="case-list-toolbar"><input id="caseListSearch" type="search" placeholder="Search district, state or source…" oninput="dcRenderCases()"><select id="caseListSort" onchange="dcRenderCases()"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="cases">Most cases</option></select></div>
     <div id="newCaseList" class="new-case-list"><div class="empty-state">No reports added yet. Use “Add case” to submit the first report.</div></div>
-    <p class="data-note">Reports are currently saved in this browser's local storage, matching the original app behaviour. They are not automatically shared with other devices or users.</p>
+    <p class="data-note">A local copy is kept on this device. Cloud syncing requires Firebase Authentication and the Firestore rules supplied with this update.</p>
   </section>
 
   <section id="page-profile" class="app-page">
     <div class="page-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Profile & preferences</h2><p>Manage your local profile, privacy and app appearance.</p></div></div>
     <article class="profile-page-card"><div class="profile-avatar">👤</div><div class="profile-page-main"><h3 id="profilePageName">DengueCast User</h3><p id="profilePageEmail">Anonymous session</p><span class="profile-chip">Personal settings</span></div><button class="secondary-action" onclick="dcOpenProfile()">Edit profile</button></article>
-    <div class="profile-settings-grid"><article class="analytics-panel"><h3>Appearance</h3><p>Choose the interface theme for this device.</p><div class="theme-choice"><button onclick="dcSetTheme('light')">☀ Light</button><button onclick="dcSetTheme('dark')">☾ Dark</button><button onclick="dcSetTheme('system')">◐ System</button></div></article><article class="analytics-panel"><h3>Privacy & permissions</h3><p>Location is used to show nearby dengue risk information. Notifications can be used for important outbreak and safety alerts. You stay in control of both permissions.</p><div class="dc-permission-actions"><button class="secondary-action" type="button" onclick="dcRequestLocationPermission()">Enable location</button><button class="secondary-action" type="button" onclick="dcRequestNotificationPermission()">Enable notifications</button></div><p id="dcLocationPermissionStatus" class="dc-permission-status" aria-live="polite">Location permission has not been requested.</p><p id="dcNotificationPermissionStatus" class="dc-permission-status" aria-live="polite">Notification permission has not been requested.</p><button class="secondary-action" type="button" onclick="dcOpenProfile()">Other privacy settings</button></article><article class="analytics-panel"><h3>Data & app</h3><p>Case reports entered on this device are stored locally.</p><button class="secondary-action" onclick="dcNav('cases')">View my case reports</button></article></div>
+    <div class="profile-settings-grid"><article class="analytics-panel"><h3>Appearance</h3><p>Choose the interface theme for this device.</p><div class="theme-choice"><button onclick="dcSetTheme('light')">☀ Light</button><button onclick="dcSetTheme('dark')">☾ Dark</button><button onclick="dcSetTheme('system')">◐ System</button></div></article><article class="analytics-panel"><h3>Privacy & permissions</h3><p>Location is used to show nearby dengue risk information. Notifications can be used for important outbreak and safety alerts. You stay in control of both permissions.</p><div class="dc-permission-actions"><button class="secondary-action" type="button" onclick="dcRequestLocationPermission()">Enable location</button><button class="secondary-action" type="button" onclick="dcRequestNotificationPermission()">Enable notifications</button></div><p id="dcLocationPermissionStatus" class="dc-permission-status" aria-live="polite">Location permission has not been requested.</p><p id="dcNotificationPermissionStatus" class="dc-permission-status" aria-live="polite">Notification permission has not been requested.</p><button class="secondary-action" type="button" onclick="dcOpenProfile()">Other privacy settings</button></article><article class="analytics-panel"><h3>Cloud data & app</h3><p>Case reports, profile settings and preferences sync to your DengueCast Firebase project when connected. A local copy is also kept on this device.</p><p id="dcCloudSyncStatus" class="dc-permission-status" aria-live="polite">Connecting to Firebase…</p><button class="secondary-action" onclick="dcLoadCloudCases()">Sync case reports</button> <button class="secondary-action" onclick="dcNav('cases')">View my case reports</button></article></div>
   </section>
 
 </main>
@@ -2080,28 +2080,89 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
   window.dcFirebaseReady = dcFirebaseReady;
 </script>
 <script>
-// Firestore persistence for user-generated and live application data.
+// Firestore connection and persistence helpers.
+function dcSetCloudSyncStatus(message, isError = false) {
+  const el = document.getElementById("dcCloudSyncStatus");
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = isError ? "#dc2626" : "";
+}
+
+function dcFirebaseErrorMessage(error) {
+  const code = error && error.code ? String(error.code) : "";
+  if (code.includes("permission-denied")) return "Firestore blocked this request. Publish the updated Firestore rules.";
+  if (code.includes("unavailable") || code.includes("network")) return "Firebase is unreachable. Check internet connection and Firebase status.";
+  if (code.includes("operation-not-allowed")) return "Anonymous sign-in is disabled. Enable it in Firebase Authentication → Sign-in method.";
+  if (code.includes("unauthenticated")) return "Firebase sign-in is missing. Enable Anonymous Authentication and reload.";
+  return (error && error.message) || "Firebase operation failed. Check Firebase configuration and Firestore rules.";
+}
+
 async function dcPersist(collectionName, documentId, payload) {
   const ready = await dcFirebaseReady;
-  if (!ready || !dcDb || !dcCurrentUser) throw new Error("Firebase is not available");
-  await dcDb.collection(collectionName).doc(String(documentId)).set({
-    ...payload, updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-    ownerUid: dcCurrentUser.uid
-  }, { merge: true });
-}
-async function dcLoadCloudCases() {
-  const ready = await dcFirebaseReady;
-  if (!ready || !dcDb || !dcCurrentUser) return;
+  if (!ready || !dcDb || !dcCurrentUser) {
+    const error = new Error("Firebase is not connected. Enable Anonymous Authentication and check the Firebase project configuration.");
+    dcSetCloudSyncStatus(error.message, true);
+    throw error;
+  }
   try {
-    const snap = await dcDb.collection("caseReports").where("ownerUid", "==", dcCurrentUser.uid).get();
+    await dcDb.collection(collectionName).doc(String(documentId)).set({
+      ...payload,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      ownerUid: dcCurrentUser.uid
+    }, { merge: true });
+    dcSetCloudSyncStatus("Connected · last cloud save completed successfully.");
+  } catch (error) {
+    dcSetCloudSyncStatus(dcFirebaseErrorMessage(error), true);
+    throw error;
+  }
+}
+
+async function dcLoadCloudCases() {
+  dcSetCloudSyncStatus("Connecting and syncing case reports…");
+  const ready = await dcFirebaseReady;
+  if (!ready || !dcDb || !dcCurrentUser) {
+    dcSetCloudSyncStatus("Not connected. Enable Anonymous Authentication in Firebase.", true);
+    return;
+  }
+  try {
+    const snap = await dcDb.collection("caseReports")
+      .where("ownerUid", "==", dcCurrentUser.uid).get();
     const cloud = snap.docs.map(d => ({ ...d.data(), id: d.id }));
     const local = JSON.parse(localStorage.getItem("denguecast_new_cases") || "[]");
-    const merged = new Map([...cloud, ...local].map(x => [x.id, x]));
+    const cloudIds = new Set(cloud.map(item => item.id));
+
+    // Upload locally-created reports that have not reached Firestore yet.
+    const unsynced = local.filter(item => item && item.id && !cloudIds.has(item.id));
+    if (unsynced.length) {
+      const results = await Promise.allSettled(
+        unsynced.map(item => dcPersist("caseReports", item.id, item))
+      );
+      const failed = results.filter(result => result.status === "rejected").length;
+      if (failed) console.warn(`${failed} local case report(s) could not be synced.`);
+    }
+
+    // Prefer the cloud copy when the same report exists in both places.
+    const merged = new Map(cloud.map(item => [item.id, item]));
+    local.forEach(item => {
+      if (item && item.id && !merged.has(item.id)) merged.set(item.id, item);
+    });
     const reports = [...merged.values()];
     localStorage.setItem("denguecast_new_cases", JSON.stringify(reports));
     window.dcRenderCases?.();
-  } catch (e) { console.warn("Cloud case restore failed:", e); }
+    dcSetCloudSyncStatus(`Connected · ${cloud.length} cloud report(s) loaded; ${unsynced.length} local report(s) submitted for sync.`);
+  } catch (error) {
+    console.error("Cloud case restore failed:", error);
+    dcSetCloudSyncStatus(dcFirebaseErrorMessage(error), true);
+  }
 }
+
+Promise.resolve(dcFirebaseReady).then(ready => {
+  if (ready && dcCurrentUser) {
+    dcSetCloudSyncStatus("Connected to Firebase · anonymous session active.");
+  } else {
+    dcSetCloudSyncStatus("Firebase sign-in failed. Enable Anonymous Authentication and check the project configuration.", true);
+  }
+});
 </script>
 
 <script>
@@ -6214,7 +6275,8 @@ async function dcRestoreProfile() {
         dcProfileStatus = data.dengueStatus;
       }
       dcSharingEnabled = data.sharingEnabled === true;
-      if (dcSharingEnabled) dcStartLocationSharing();
+      // Do not start a GPS watch during startup. The user can explicitly
+      // enable location sharing from the profile after granting permission.
     }
     dcStartPresenceListener();
   } catch (error) {
@@ -6320,7 +6382,7 @@ function dcRefreshAnalytics(){
   document.getElementById('anWeather').textContent=String(dcTempChartData.length||0);
   document.getElementById('anWeatherRows').innerHTML=dcTempChartData.length?dcTempChartData.slice().sort((a,b)=>b.score-a.score).slice(0,6).map(x=>`<div class="analytics-weather-row"><strong>${x.district}, ${x.state}</strong>${x.level} · ${x.score}/100 · ${x.avgTemp===null?'—':x.avgTemp.toFixed(1)+'°C'} · ${x.rain7.toFixed(1)} mm / 7d</div>`).join(''):'Weather API response is pending. The historical dataset charts are available.';
 }
-window.dcSetWeatherAnalytics=function(items){dcTempChartData=items||[];if(dcCurrentUser&&dcDb)dcPersist('climateSnapshots','latest',{items:dcTempChartData,source:'Open-Meteo',capturedAt:new Date().toISOString()}).catch(e=>console.warn('Climate snapshot sync failed:',e));const valid=dcTempChartData.filter(x=>x.avgTemp!==null);document.getElementById('anWeather').textContent=String(items.length);document.getElementById('anTemp').textContent=valid.length?(valid.reduce((a,x)=>a+x.avgTemp,0)/valid.length).toFixed(1)+'°C':'—';document.getElementById('anRain').textContent=items.length?(items.reduce((a,x)=>a+x.rain7,0)/items.length).toFixed(1)+' mm':'—';document.getElementById('anClimateHigh').textContent=String(items.filter(x=>x.score>=50).length);dcRefreshAnalytics()};
+window.dcSetWeatherAnalytics=function(items){dcTempChartData=items||[];if(dcCurrentUser&&dcDb)dcPersist('climateSnapshots',dcCurrentUser.uid+'_latest',{items:dcTempChartData,source:'Open-Meteo',capturedAt:new Date().toISOString()}).catch(e=>console.warn('Climate snapshot sync failed:',e));const valid=dcTempChartData.filter(x=>x.avgTemp!==null);document.getElementById('anWeather').textContent=String(items.length);document.getElementById('anTemp').textContent=valid.length?(valid.reduce((a,x)=>a+x.avgTemp,0)/valid.length).toFixed(1)+'°C':'—';document.getElementById('anRain').textContent=items.length?(items.reduce((a,x)=>a+x.rain7,0)/items.length).toFixed(1)+' mm':'—';document.getElementById('anClimateHigh').textContent=String(items.filter(x=>x.score>=50).length);dcRefreshAnalytics()};
 window.dcRenderCases=dcRenderCases;
 document.addEventListener('DOMContentLoaded',()=>{dcSetTheme(localStorage.getItem('denguecast_theme')||'system');dcRenderCases();dcRefreshProfilePage();dcLoadCloudCases();});
 </script>
