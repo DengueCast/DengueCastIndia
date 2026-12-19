@@ -1179,6 +1179,14 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 @keyframes dcSplashLoad{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
 @media(prefers-reduced-motion:reduce){.dc-splash-logo,.dc-splash-loader:after{animation:none}}
 
+
+/* Crisp inline SVG icon system */
+.dc-inline-icon{width:22px;height:22px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-right:5px}
+.brand-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#e0f2fe,#bfdbfe);box-shadow:0 5px 16px rgba(37,99,235,.13)}
+.brand-mark{width:29px;height:29px;fill:none;stroke:#1d4ed8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.header-icon-btn svg,.bottom-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.outlook-grid{grid-template-columns:minmax(0,1fr)}
+
 </style>
 </head>
 
@@ -1215,7 +1223,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
     <div class="brand">
 
       <div class="brand-icon">
-        🦟
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 11v12c0 10-6 17-16 21C14 40 8 33 8 23V11L24 5Z"/><path d="M24 13v18m0-12-8-7m8 7 8-7m-8 11-10 2m10-2 10 2m-10 0-7 10m7-10 7 10"/><circle cx="24" cy="13" r="3"/><path d="M24 29c-5-5-10-2-10 3 0 4 5 7 10 11 5-4 10-7 10-11 0-5-5-8-10-3Z"/></svg>
       </div>
 
       <div>
@@ -1234,7 +1242,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
       <button class="header-icon-btn" type="button" onclick="dcToggleNotifications()" aria-label="Notifications" title="Notifications">
         🔔<span id="dcNotificationCount" class="notification-count">0</span>
       </button>
-      <button class="header-icon-btn" type="button" onclick="dcToggleTheme()" aria-label="Toggle theme" title="Dark / light theme">🌙</button><button class="header-icon-btn" type="button" onclick="dcNav('profile')" aria-label="Open profile" title="Profile">👤</button>
+      <button class="header-icon-btn" type="button" onclick="dcToggleTheme()" aria-label="Toggle theme" title="Dark / light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button><button class="header-icon-btn" type="button" onclick="dcNav('profile')" aria-label="Open profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
     </div>
 
   </div>
@@ -1493,26 +1501,6 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 
 
 
-  <!-- LIVE CLIMATE SIGNAL & EARLY OUTLOOK -->
-  <section class="weather-section" id="weatherOutlook">
-    <div class="weather-head">
-      <div><h2>🌦 Live Climate Signals & Early Outlook</h2><p>Live Open-Meteo forecast inputs combined with your existing district surveillance baseline.</p></div>
-      <span class="live-pill"><i></i><span id="weatherLiveState">CONNECTING</span></span>
-    </div>
-    <div class="weather-kpis">
-      <div class="weather-kpi"><span>AVG. FORECAST TEMP</span><strong id="wxTemp">—</strong><small>Next 7 days · sampled districts</small></div>
-      <div class="weather-kpi"><span>AVG. RAINFALL</span><strong id="wxRain">—</strong><small>Next 7 days · mm</small></div>
-      <div class="weather-kpi"><span>HIGH WEATHER SIGNAL</span><strong id="wxHigh">—</strong><small>Districts flagged by fixed rules</small></div>
-      <div class="weather-kpi"><span>OUTLOOK WINDOW</span><strong>7–14d</strong><small>Weather forecast horizon</small></div>
-    </div>
-    <div class="outlook-grid">
-      <div class="outlook-card"><h3>Districts to watch · weather-linked signal</h3><div id="wxDistrictList" class="outlook-list"><div class="outlook-status">Loading live weather observations and forecast…</div></div></div>
-      <div class="outlook-card"><h3>How this early outlook is calculated</h3><div class="outlook-explain"><ul><li>Starts with the district's existing CSV risk score as its historical baseline.</li><li>Adds a weather suitability signal when forecast temperature is 24–32°C and rainfall is 20–100 mm over 7 days.</li><li>Higher rainfall probability and persistent warm/wet conditions increase the signal; low rainfall reduces it.</li><li>Risk bands: Low 0–24, Moderate 25–49, High 50–74, Critical 75–100.</li></ul></div><div class="outlook-foot">Data: Open-Meteo forecast API (daily temperature, precipitation and precipitation probability). Updated automatically every 30 minutes. This is a transparent rule-based climate suitability indicator, not a clinically validated dengue case forecast.</div></div>
-    </div>
-    <div id="wxUpdated" class="outlook-status">Waiting for API response…</div>
-  </section>
-
-
     <!-- MAP -->
 
   <section class="map-card">
@@ -1677,6 +1665,28 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 
   </section><!-- /page-map -->
 
+  <!-- LIVE CLIMATE SIGNAL & EARLY OUTLOOK -->
+  <section class="weather-section" id="weatherOutlook">
+    <div class="weather-head">
+      <div><h2><svg class="dc-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.2 4.2 0 0 0 7 18Z"/><path d="m9 21 1-2m4 2 1-2"/></svg> Live Climate Signals & Early Outlook</h2><p>Live Open-Meteo forecast inputs combined with your existing district surveillance baseline.</p></div>
+      <span class="live-pill"><i></i><span id="weatherLiveState">CONNECTING</span></span>
+    </div>
+    <div class="weather-kpis">
+      <div class="weather-kpi"><span>AVG. FORECAST TEMP</span><strong id="wxTemp">—</strong><small>Next 7 days · sampled districts</small></div>
+      <div class="weather-kpi"><span>AVG. RAINFALL</span><strong id="wxRain">—</strong><small>Next 7 days · mm</small></div>
+      <div class="weather-kpi"><span>HIGH WEATHER SIGNAL</span><strong id="wxHigh">—</strong><small>Districts flagged by fixed rules</small></div>
+      <div class="weather-kpi"><span>OUTLOOK WINDOW</span><strong>7–14d</strong><small>Weather forecast horizon</small></div>
+    </div>
+    <div class="outlook-grid">
+      <div class="outlook-card"><h3>Districts to watch · weather-linked signal</h3><div id="wxDistrictList" class="outlook-list"><div class="outlook-status">Loading live weather observations and forecast…</div></div></div>
+      
+    </div>
+    <div id="wxUpdated" class="outlook-status">Waiting for API response…</div>
+  </section>
+
+
+
+
   <section id="page-analytics" class="app-page">
     <div class="page-heading"><div><p class="eyebrow">DENGUECAST / INSIGHTS</p><h2>Analytics & climate intelligence</h2><p>Historical district dataset combined with live Open-Meteo forecasts.</p></div><button class="secondary-action" onclick="dcRefreshAnalytics()">↻ Refresh</button></div>
     <div class="analytics-kpis">
@@ -1721,7 +1731,7 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
 </button>
 
 <nav class="bottom-nav" aria-label="Main navigation">
-  <button id="dcNavMap" class="active" type="button" onclick="dcNav('map')"><span>🗺️</span>Map</button>
+  <button id="dcNavMap" class="active" type="button" onclick="dcNav('map')"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15m6-12v15"/></svg></span>Map</button>
   <button id="dcNavAnalytics" type="button" onclick="dcNav('analytics')"><span>📊</span>Analytics</button>
   <button id="dcNavCases" type="button" onclick="dcNav('cases')"><span>🧾</span>New Cases</button>
   <button id="dcNavProfile" type="button" onclick="dcNav('profile')"><span>👤</span>Profile</button>
@@ -2072,9 +2082,32 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
     console.error("Firebase initialization failed:", error);
     dcFirebaseReady = Promise.resolve(false);
   }
+  window.dcFirebaseReady = dcFirebaseReady;
 </script>
-
-
+<script>
+// Firestore persistence for user-generated and live application data.
+async function dcPersist(collectionName, documentId, payload) {
+  const ready = await dcFirebaseReady;
+  if (!ready || !dcDb || !dcCurrentUser) throw new Error("Firebase is not available");
+  await dcDb.collection(collectionName).doc(String(documentId)).set({
+    ...payload, updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    ownerUid: dcCurrentUser.uid
+  }, { merge: true });
+}
+async function dcLoadCloudCases() {
+  const ready = await dcFirebaseReady;
+  if (!ready || !dcDb || !dcCurrentUser) return;
+  try {
+    const snap = await dcDb.collection("caseReports").where("ownerUid", "==", dcCurrentUser.uid).get();
+    const cloud = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    const local = JSON.parse(localStorage.getItem("denguecast_new_cases") || "[]");
+    const merged = new Map([...cloud, ...local].map(x => [x.id, x]));
+    const reports = [...merged.values()];
+    localStorage.setItem("denguecast_new_cases", JSON.stringify(reports));
+    window.dcRenderCases?.();
+  } catch (e) { console.warn("Cloud case restore failed:", e); }
+}
+</script>
 
 <script>
 
@@ -4830,10 +4863,11 @@ body.dc-dark main .search-section,body.dc-dark main .controls-card,body.dc-dark 
     );
 
 
-    localStorage.setItem(
-      "denguecast_new_cases",
-      JSON.stringify(existing)
-    );
+    localStorage.setItem("denguecast_new_cases", JSON.stringify(existing));
+    dcPersist("caseReports", report.id, report).catch(error => {
+      console.error("Case report cloud save failed:", error);
+      alert("Report saved on this device, but Firebase sync failed. Check Firestore rules and connection.");
+    });
     if (typeof dcRenderCases === "function") dcRenderCases();
     if (typeof dcAddNotification === "function") dcAddNotification("New case report added", `${district}, ${state} · ${cases} case(s)`);
 
@@ -6133,6 +6167,10 @@ async function dcSaveProfile() {
     }
 
     localStorage.setItem("denguecast_display_name", displayName);
+    await dcPersist("userProfiles", dcCurrentUser.uid, {
+      displayName, dengueStatus: selectedStatus, sharingEnabled: wantsSharing,
+      email: dcCurrentUser.isAnonymous ? null : (dcCurrentUser.email || null)
+    });
     dcProfileStatus = selectedStatus;
     dcSharingEnabled = wantsSharing;
 
@@ -6170,9 +6208,12 @@ async function dcRestoreProfile() {
   }
 
   try {
-    const ownDoc = await dcDb.collection("presence").doc(dcCurrentUser.uid).get();
+    const profileDoc = await dcDb.collection("userProfiles").doc(dcCurrentUser.uid).get();
+    const presenceDoc = await dcDb.collection("presence").doc(dcCurrentUser.uid).get();
+    const ownDoc = profileDoc.exists ? profileDoc : presenceDoc;
     if (ownDoc.exists) {
       const data = ownDoc.data() || {};
+      if (data.displayName) localStorage.setItem("denguecast_display_name", data.displayName);
       if (["positive", "negative", "unknown"].includes(data.dengueStatus)) {
         dcProfileStatus = data.dengueStatus;
       }
@@ -6219,8 +6260,9 @@ function dcSetTheme(mode){
   const chosen=mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
   document.body.classList.toggle('dc-dark',chosen==='dark');
   localStorage.setItem('denguecast_theme',mode);
+  if (dcCurrentUser && dcDb) dcPersist('userPreferences', dcCurrentUser.uid, { theme: mode }).catch(e => console.warn('Theme sync failed:', e));
   const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=chosen==='dark'?'#0b1220':'#ffffff';
-  const btn=document.querySelector('button[aria-label="Toggle theme"]');if(btn)btn.textContent=chosen==='dark'?'☀️':'🌙';
+  const btn=document.querySelector('button[aria-label="Toggle theme"]');if(btn)btn.innerHTML=chosen==='dark'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>';
   if(dcCasesChart)dcCasesChart.update();if(dcRiskChart)dcRiskChart.update();
 }
 function dcToggleTheme(){dcSetTheme(document.body.classList.contains('dc-dark')?'light':'dark')}
@@ -6282,8 +6324,9 @@ function dcRefreshAnalytics(){
   document.getElementById('anWeather').textContent=String(dcTempChartData.length||0);
   document.getElementById('anWeatherRows').innerHTML=dcTempChartData.length?dcTempChartData.slice().sort((a,b)=>b.score-a.score).slice(0,6).map(x=>`<div class="analytics-weather-row"><strong>${x.district}, ${x.state}</strong>${x.level} · ${x.score}/100 · ${x.avgTemp===null?'—':x.avgTemp.toFixed(1)+'°C'} · ${x.rain7.toFixed(1)} mm / 7d</div>`).join(''):'Weather API response is pending. The historical dataset charts are available.';
 }
-window.dcSetWeatherAnalytics=function(items){dcTempChartData=items||[];const valid=dcTempChartData.filter(x=>x.avgTemp!==null);document.getElementById('anWeather').textContent=String(items.length);document.getElementById('anTemp').textContent=valid.length?(valid.reduce((a,x)=>a+x.avgTemp,0)/valid.length).toFixed(1)+'°C':'—';document.getElementById('anRain').textContent=items.length?(items.reduce((a,x)=>a+x.rain7,0)/items.length).toFixed(1)+' mm':'—';document.getElementById('anClimateHigh').textContent=String(items.filter(x=>x.score>=50).length);dcRefreshAnalytics()};
-document.addEventListener('DOMContentLoaded',()=>{dcSetTheme(localStorage.getItem('denguecast_theme')||'system');dcRenderCases();dcRefreshProfilePage();});
+window.dcSetWeatherAnalytics=function(items){dcTempChartData=items||[];if(dcCurrentUser&&dcDb)dcPersist('climateSnapshots','latest',{items:dcTempChartData,source:'Open-Meteo',capturedAt:new Date().toISOString()}).catch(e=>console.warn('Climate snapshot sync failed:',e));const valid=dcTempChartData.filter(x=>x.avgTemp!==null);document.getElementById('anWeather').textContent=String(items.length);document.getElementById('anTemp').textContent=valid.length?(valid.reduce((a,x)=>a+x.avgTemp,0)/valid.length).toFixed(1)+'°C':'—';document.getElementById('anRain').textContent=items.length?(items.reduce((a,x)=>a+x.rain7,0)/items.length).toFixed(1)+' mm':'—';document.getElementById('anClimateHigh').textContent=String(items.filter(x=>x.score>=50).length);dcRefreshAnalytics()};
+window.dcRenderCases=dcRenderCases;
+document.addEventListener('DOMContentLoaded',()=>{dcSetTheme(localStorage.getItem('denguecast_theme')||'system');dcRenderCases();dcRefreshProfilePage();dcLoadCloudCases();});
 </script>
 
 <script>
@@ -6298,9 +6341,15 @@ if ("serviceWorker" in navigator) {
 (function(){
   const splash=document.getElementById('dcBrandSplash');
   if(!splash)return;
-  const hide=()=>setTimeout(()=>splash.classList.add('dc-splash-hide'),1250);
-  if(document.readyState==='complete')hide();else window.addEventListener('load',hide,{once:true});
-  setTimeout(()=>splash.classList.add('dc-splash-hide'),5000);
+  const startedAt=Date.now();
+  const waitForFirebase=Promise.race([Promise.resolve(window.dcFirebaseReady),new Promise(resolve=>setTimeout(resolve,3500))]);
+  const waitForApp=window.dcAppReady || Promise.resolve();
+  Promise.allSettled([waitForApp,waitForFirebase]).then(()=>{
+    const remaining=Math.max(0,1600-(Date.now()-startedAt));
+    setTimeout(()=>splash.classList.add('dc-splash-hide'),remaining);
+  });
+  // Safety fallback if an external resource never completes.
+  setTimeout(()=>splash.classList.add('dc-splash-hide'),12000);
 })();
 </script>
 </body>
