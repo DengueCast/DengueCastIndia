@@ -2,16 +2,18 @@
   "name": "denguecast-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "DengueCast mobile app built with Capacitor",
+  "description": "DengueCast India dengue surveillance and climate analytics app",
   "scripts": {
     "android:sync": "cap sync android",
     "android:open": "cap open android"
   },
   "dependencies": {
     "@capacitor/android": "6.2.1",
-    "@capacitor/core": "6.2.1"
+    "@capacitor/core": "6.2.1",
+    "@capacitor/splash-screen": "6.0.2"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "6.2.1"
   }
 }
