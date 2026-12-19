@@ -1141,6 +1141,19 @@ body{padding-bottom:82px}
 @media(max-width:800px){.header-actions{gap:6px}.header-icon-btn{width:36px;height:36px}.user-nearby-alert{top:62px;right:10px;width:calc(100% - 20px)}.notification-panel{top:60px;right:10px}}
 @media(max-width:550px){.brand p{max-width:190px}.bottom-nav{bottom:7px}.new-case-button{bottom:83px;right:12px;padding:11px 14px;font-size:11px}.user-map-legend{bottom:12px;left:10px}}
 
+
+/* =========================================================
+   LIVE WEATHER + RULE-BASED OUTLOOK (ADDITIVE UI LAYER)
+========================================================= */
+.weather-section{background:#fff;border:1px solid #e5eaf2;border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+.weather-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.weather-head h2{font-size:17px;font-weight:900;color:#0f172a}.weather-head p{font-size:11px;color:#64748b;margin-top:5px;line-height:1.5}
+.live-pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;background:#ecfdf5;color:#047857;padding:7px 10px;font-size:10px;font-weight:900}.live-pill i{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block}
+.weather-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:14px}.weather-kpi{background:#f8fafc;border:1px solid #edf1f6;border-radius:12px;padding:12px}.weather-kpi span{display:block;font-size:10px;color:#64748b;font-weight:800}.weather-kpi strong{display:block;font-size:21px;color:#0f172a;margin-top:5px}.weather-kpi small{display:block;color:#94a3b8;font-size:9px;margin-top:3px}
+.outlook-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}.outlook-card{border:1px solid #e5eaf2;border-radius:14px;padding:14px;min-width:0}.outlook-card h3{font-size:12px;font-weight:900;color:#334155;margin-bottom:10px}.outlook-list{display:grid;gap:8px}.outlook-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;background:#f8fafc;border-radius:10px}.outlook-row strong{display:block;font-size:11px;color:#0f172a}.outlook-row small{display:block;font-size:9px;color:#64748b;margin-top:3px}.outlook-score{font-size:11px;font-weight:900;text-align:right}.outlook-track{height:6px;background:#e2e8f0;border-radius:8px;margin-top:6px;overflow:hidden}.outlook-track b{height:100%;display:block;border-radius:8px;background:#f59e0b}
+.outlook-explain{font-size:10px;color:#475569;line-height:1.6}.outlook-explain li{margin:5px 0 5px 15px}.outlook-foot{margin-top:12px;border-top:1px solid #edf1f6;padding-top:10px;color:#64748b;font-size:9px;line-height:1.6}.outlook-status{font-size:10px;color:#64748b;margin-top:10px}.district-weather{margin-top:12px;padding:12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}.district-weather h4{font-size:11px;margin-bottom:7px}.district-weather p{font-size:10px;color:#475569;line-height:1.55}.outlook-warning{padding:10px;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:10px;line-height:1.55;margin-top:10px}
+@media(max-width:700px){.weather-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.outlook-grid{grid-template-columns:1fr}.weather-section{padding:13px}.weather-kpi strong{font-size:19px}}
+
 </style>
 </head>
 
@@ -1434,7 +1447,28 @@ body{padding-bottom:82px}
   </section>
 
 
-  <!-- MAP -->
+
+  <!-- LIVE CLIMATE SIGNAL & EARLY OUTLOOK -->
+  <section class="weather-section" id="weatherOutlook">
+    <div class="weather-head">
+      <div><h2>🌦 Live Climate Signals & Early Outlook</h2><p>Live Open-Meteo forecast inputs combined with your existing district surveillance baseline.</p></div>
+      <span class="live-pill"><i></i><span id="weatherLiveState">CONNECTING</span></span>
+    </div>
+    <div class="weather-kpis">
+      <div class="weather-kpi"><span>AVG. FORECAST TEMP</span><strong id="wxTemp">—</strong><small>Next 7 days · sampled districts</small></div>
+      <div class="weather-kpi"><span>AVG. RAINFALL</span><strong id="wxRain">—</strong><small>Next 7 days · mm</small></div>
+      <div class="weather-kpi"><span>HIGH WEATHER SIGNAL</span><strong id="wxHigh">—</strong><small>Districts flagged by fixed rules</small></div>
+      <div class="weather-kpi"><span>OUTLOOK WINDOW</span><strong>7–14d</strong><small>Weather forecast horizon</small></div>
+    </div>
+    <div class="outlook-grid">
+      <div class="outlook-card"><h3>Districts to watch · weather-linked signal</h3><div id="wxDistrictList" class="outlook-list"><div class="outlook-status">Loading live weather observations and forecast…</div></div></div>
+      <div class="outlook-card"><h3>How this early outlook is calculated</h3><div class="outlook-explain"><ul><li>Starts with the district's existing CSV risk score as its historical baseline.</li><li>Adds a weather suitability signal when forecast temperature is 24–32°C and rainfall is 20–100 mm over 7 days.</li><li>Higher rainfall probability and persistent warm/wet conditions increase the signal; low rainfall reduces it.</li><li>Risk bands: Low 0–24, Moderate 25–49, High 50–74, Critical 75–100.</li></ul></div><div class="outlook-foot">Data: Open-Meteo forecast API (daily temperature, precipitation and precipitation probability). Updated automatically every 30 minutes. This is a transparent rule-based climate suitability indicator, not a clinically validated dengue case forecast.</div></div>
+    </div>
+    <div id="wxUpdated" class="outlook-status">Waiting for API response…</div>
+  </section>
+
+
+    <!-- MAP -->
 
   <section class="map-card">
 
@@ -5480,6 +5514,133 @@ function stopNearbyAlerts() {
 
 </script>
 
+<script>
+/* =========================================================
+   LIVE WEATHER-DRIVEN OUTLOOK — UI ADD-ON ONLY
+   Does not overwrite CSV data, map geometry, or existing report flow.
+========================================================= */
+(function(){
+  const WX_CACHE = new Map();
+  const WX_TTL = 30 * 60 * 1000;
+  const WX_SAMPLE_LIMIT = 10;
+  const fmt = n => Number(n).toLocaleString(undefined,{maximumFractionDigits:1});
+  const band = score => score >= 75 ? 'Critical' : score >= 50 ? 'High' : score >= 25 ? 'Moderate' : 'Low';
+  const bandColor = level => ({Critical:'#991b1b',High:'#dc2626',Moderate:'#d97706',Low:'#16a34a'})[level] || '#64748b';
+
+  async function fetchWeather(row){
+    const lat=Number(row.Latitude), lon=Number(row.Longitude);
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||(!lat&&!lon)) throw new Error('District coordinates unavailable');
+    const key=lat.toFixed(2)+','+lon.toFixed(2);
+    const cached=WX_CACHE.get(key);
+    if(cached && Date.now()-cached.time<WX_TTL) return cached.data;
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&daily=temperature_2m_mean,precipitation_sum,precipitation_probability_max&forecast_days=14&timezone=auto`;
+    const response=await fetch(url,{cache:'no-store'});
+    if(!response.ok) throw new Error('Open-Meteo returned '+response.status);
+    const data=await response.json();
+    if(!data.daily || !data.daily.time?.length) throw new Error('Forecast data unavailable');
+    WX_CACHE.set(key,{time:Date.now(),data});
+    return data;
+  }
+
+  function calculateSignal(row,weather){
+    const d=weather.daily;
+    const temps=(d.temperature_2m_mean||[]).slice(0,7).filter(Number.isFinite);
+    const rains=(d.precipitation_sum||[]).slice(0,7).filter(Number.isFinite);
+    const probs=(d.precipitation_probability_max||[]).slice(0,7).filter(Number.isFinite);
+    const nextTemps=(d.temperature_2m_mean||[]).slice(7,14).filter(Number.isFinite);
+    const nextRains=(d.precipitation_sum||[]).slice(7,14).filter(Number.isFinite);
+    const avgTemp=temps.length?temps.reduce((a,b)=>a+b,0)/temps.length:null;
+    const rain7=rains.reduce((a,b)=>a+b,0);
+    const rain14=nextRains.reduce((a,b)=>a+b,0);
+    const avgProb=probs.length?probs.reduce((a,b)=>a+b,0)/probs.length:0;
+    const baseline=Math.max(0,Math.min(100,Number(row.Risk_Score)||0));
+    let climate=0;
+    if(avgTemp!==null && avgTemp>=24 && avgTemp<=32) climate+=18;
+    if(rain7>=20 && rain7<=100) climate+=20;
+    else if(rain7>100) climate+=14;
+    else if(rain7>=10) climate+=8;
+    if(avgProb>=60) climate+=10; else if(avgProb>=35) climate+=5;
+    if(rain14>=20) climate+=7;
+    const score=Math.round(Math.min(100,baseline*.62+climate));
+    const level=band(score);
+    const reasons=[];
+    if(avgTemp!==null && avgTemp>=24 && avgTemp<=32) reasons.push('warm temperatures support mosquito activity');
+    if(rain7>=20) reasons.push('forecast rainfall may create breeding habitats');
+    if(avgProb>=60) reasons.push('high probability of rain');
+    if(baseline>=50) reasons.push('elevated historical district baseline');
+    if(!reasons.length) reasons.push('weather signal is currently limited');
+    return {district:row.District,state:row.State,score,level,avgTemp,rain7,rain14,avgProb,baseline,reasons,days:d.time.slice(0,14),temps:temps.concat(nextTemps),rainSeries:rains.concat(nextRains)};
+  }
+
+  function sampleDistricts(){
+    if(typeof districtRows==='undefined' || !Array.isArray(districtRows)) return [];
+    return districtRows.filter(r=>Number.isFinite(Number(r.Latitude))&&Number.isFinite(Number(r.Longitude))&&(Number(r.Latitude)!==0||Number(r.Longitude)!==0))
+      .sort((a,b)=>(Number(b.Risk_Score)||0)-(Number(a.Risk_Score)||0)).slice(0,WX_SAMPLE_LIMIT);
+  }
+
+  function renderOverview(results,failures){
+    const valid=results.filter(Boolean);
+    const list=document.getElementById('wxDistrictList');
+    if(!valid.length){list.innerHTML='<div class="outlook-status">Live weather is temporarily unavailable. Historical map data remains available.</div>';document.getElementById('weatherLiveState').textContent='API UNAVAILABLE';return;}
+    const avgT=valid.filter(x=>x.avgTemp!==null).map(x=>x.avgTemp);
+    const avgR=valid.map(x=>x.rain7);
+    document.getElementById('wxTemp').textContent=avgT.length?fmt(avgT.reduce((a,b)=>a+b,0)/avgT.length)+'°C':'—';
+    document.getElementById('wxRain').textContent=fmt(avgR.reduce((a,b)=>a+b,0)/avgR.length)+' mm';
+    document.getElementById('wxHigh').textContent=String(valid.filter(x=>x.score>=50).length);
+    document.getElementById('weatherLiveState').textContent='LIVE WEATHER';
+    list.innerHTML='';
+    valid.sort((a,b)=>b.score-a.score).slice(0,6).forEach(item=>{
+      const el=document.createElement('div');el.className='outlook-row';
+      const left=document.createElement('div');
+      const name=document.createElement('strong');name.textContent=item.district+', '+item.state;
+      const desc=document.createElement('small');desc.textContent=`${fmt(item.avgTemp)}°C avg · ${fmt(item.rain7)} mm rain / 7d · baseline ${fmt(item.baseline)}`;
+      const track=document.createElement('div');track.className='outlook-track';const fill=document.createElement('b');fill.style.width=item.score+'%';fill.style.background=bandColor(item.level);track.appendChild(fill);
+      left.append(name,desc,track);
+      const right=document.createElement('div');right.className='outlook-score';right.style.color=bandColor(item.level);right.textContent=item.score+' / 100';
+      const tag=document.createElement('small');tag.textContent=item.level;right.appendChild(tag);el.append(left,right);list.appendChild(el);
+    });
+    document.getElementById('wxUpdated').textContent=`Updated ${new Date().toLocaleString()} · ${valid.length} districts sampled${failures?` · ${failures} API requests unavailable`:''}. The sample is ranked by existing CSV risk score.`;
+  }
+
+  async function refreshOverview(){
+    const rows=sampleDistricts();
+    if(!rows.length){document.getElementById('wxUpdated').textContent='No usable district centroid coordinates found in the district CSV.';return;}
+    document.getElementById('weatherLiveState').textContent='UPDATING';
+    const settled=await Promise.allSettled(rows.map(async row=>calculateSignal(row,await fetchWeather(row))));
+    const results=settled.filter(x=>x.status==='fulfilled').map(x=>x.value);
+    renderOverview(results,settled.length-results.length);
+  }
+
+  async function showDistrictOutlook(data){
+    const old=document.getElementById('districtWeatherOutlook');if(old)old.remove();
+    const row=(districtRows||[]).find(r=>String(r.District).toLowerCase()===String(data.District).toLowerCase()&&String(r.State).toLowerCase()===String(data.State).toLowerCase());
+    if(!row)return;
+    const box=document.createElement('div');box.id='districtWeatherOutlook';box.className='district-weather';box.innerHTML='<h4>🌦 Live 14-day climate outlook</h4><p>Fetching forecast for this district…</p>';
+    document.getElementById('infoPanel').appendChild(box);
+    try{
+      const result=calculateSignal(row,await fetchWeather(row));
+      const reasons=result.reasons.map(x=>`<li>${x}</li>`).join('');
+      box.innerHTML=`<h4>🌦 Weather-linked outlook · ${result.level} signal</h4><p><b>${result.score}/100 rule-based indicator</b> · 7-day mean temperature: ${fmt(result.avgTemp)}°C · rainfall: ${fmt(result.rain7)} mm · next 7-day rainfall: ${fmt(result.rain14)} mm.</p><p style="margin-top:6px"><b>Why this signal?</b></p><ul style="padding-left:18px;font-size:10px;line-height:1.6">${reasons}</ul><p style="margin-top:6px">Historical baseline: ${fmt(result.baseline)} · Forecast source: Open-Meteo · ${result.days[0]} to ${result.days[result.days.length-1]}.</p><div class="outlook-warning">This score estimates weather suitability pressure using fixed rules. It does not predict confirmed dengue cases or replace health-department surveillance.</div>`;
+    }catch(error){box.innerHTML='<h4>🌦 Live district outlook</h4><p>Weather API could not be reached for this district. Existing historical risk information is unchanged.</p>';console.warn('District weather error',error);}
+  }
+
+  const originalShowDistrictInfo=window.showDistrictInfo;
+  if(typeof originalShowDistrictInfo==='function'){
+    window.showDistrictInfo=function(data){originalShowDistrictInfo(data);showDistrictOutlook(data);};
+  }
+  // initialize() is called by the original script before this add-on loads;
+  // wait until its CSV promise has populated districtRows, then fetch weather.
+  let firstRefreshDone=false;
+  const waitForMapData=setInterval(()=>{
+    if(!firstRefreshDone && typeof districtRows!=='undefined' && districtRows.length){
+      firstRefreshDone=true;
+      clearInterval(waitForMapData);
+      refreshOverview();
+    }
+  },1000);
+  setInterval(()=>{if(typeof districtRows!=='undefined'&&districtRows.length)refreshOverview();},WX_TTL);
+})();
+</script>
 
 <script>
 
