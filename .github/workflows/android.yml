@@ -23,6 +23,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
+          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -30,12 +31,24 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Install Capacitor dependencies
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Validate Capacitor asset sources
+        shell: bash
+        run: |
+          set -e
+          test -f assets/icon.png
+          test -f assets/splash.png
+          test -f index.html
+          test -f india_districts.geojson
+          test -d data
 
       - name: Prepare Capacitor web assets
         shell: bash
         run: |
+          set -e
+          rm -rf www
           mkdir -p www/data
           cp index.html www/index.html
           cp india_districts.geojson www/india_districts.geojson
@@ -44,10 +57,13 @@ jobs:
           if [ -f service-worker.js ]; then cp service-worker.js www/service-worker.js; fi
           if [ -d icons ]; then mkdir -p www/icons && cp -R icons/. www/icons/; fi
 
-      - name: Generate Android project
+      - name: Add Android platform
         run: npx cap add android
 
-      - name: Sync web app to Android
+      - name: Generate native app icon and splash screen
+        run: npx capacitor-assets generate --android
+
+      - name: Sync Capacitor project
         run: npx cap sync android
 
       - name: Build debug APK
